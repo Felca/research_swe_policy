@@ -1,0 +1,60 @@
+{
+  "config": {
+    "experiment": "policy_comparison_v1",
+    "seed": 1234,
+    "dataset": {
+      "name": "princeton-nlp/SWE-Bench_Verified",
+      "split": "test"
+    },
+    "inclusion": {
+      "difficulty": null,
+      "exclude_regex": null
+    },
+    "model": {
+      "class": "openrouter",
+      "name": "qwen/qwen3-coder-30b-a3b-instruct",
+      "kwargs": {
+        "max_tokens": 8192
+      }
+    },
+    "limits": {
+      "global_cap_usd": 30.0,
+      "per_run_cap_usd": 1.0,
+      "reserve_per_call_usd": 0.02,
+      "step_ceiling": 60
+    },
+    "repeats": 1,
+    "policies": {
+      "fixed": {
+        "rounds": 4,
+        "steps_per_round": 15
+      },
+      "controller": {
+        "steps_per_round": 15,
+        "min_steps": 6,
+        "max_steps": 20,
+        "min_rounds_before_stop": 2,
+        "patience": 2,
+        "cost_stop_frac": 0.9,
+        "stop_on_empty_stagnation": true
+      }
+    },
+    "environment": {
+      "pull_timeout": 3600,
+      "run_args": [
+        "--rm",
+        "--platform",
+        "linux/amd64"
+      ]
+    }
+  },
+  "ids": [
+    "pytest-dev__pytest-10356"
+  ],
+  "repeats": 1,
+  "policies": [
+    "fixed",
+    "controller"
+  ],
+  "started": "2026-11-06 08:47:59"
+}

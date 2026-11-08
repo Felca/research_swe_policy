@@ -1,0 +1,5 @@
+mini-swe-agent>=2.4
+swebench>=4.0
+datasets
+pyyaml
+numpy

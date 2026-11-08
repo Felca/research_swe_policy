@@ -1,0 +1,7 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python.analysis.extraPaths": [
+        "./mini-swe-agent/src",
+        "./mini-swe-agent/swe_policy_eval/src"
+    ]
+}
